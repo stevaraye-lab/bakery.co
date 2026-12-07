@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gandum &amp; Co. by Foodyar Bakery - roti dan kue segar setiap hari">
+  <title>Gandum &amp; Co. | Foodyar Bakery</title>
+  <style>
+:root {
+  --brown: #6b3e26;
+  --brown-dark: #4a2916;
+  --cream: #fff6e9;
+  --gold: #e8a33d;
+  --text: #3a2a20;
+  --white: #ffffff;
+  --radius: 16px;
+  --shadow: 0 6px 20px rgba(74, 41, 22, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6%;
+  background: var(--brown-dark);
+  color: var(--cream);
+  transition: box-shadow .3s;
+}
+.navbar.scrolled { box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+.logo { font-size: 1.3rem; font-weight: 700; }
+.logo span { color: var(--gold); }
+nav { display: flex; gap: 22px; }
+nav a { font-weight: 500; transition: color .2s; }
+nav a:hover { color: var(--gold); }
+.badge {
+  background: var(--gold); color: var(--brown-dark);
+  border-radius: 999px; padding: 1px 8px; font-size: .75rem; font-weight: 700;
+}
+.menu-toggle {
+  display: none; background: none; border: none;
+  color: var(--cream); font-size: 1.6rem; cursor: pointer;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block; padding: 12px 26px; border-radius: 999px;
+  font-weight: 600; cursor: pointer; border: 2px solid transparent;
+  font-size: 1rem; transition: transform .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--gold); color: var(--brown-dark); }
+.btn-primary:hover { background: #f1b459; }
+.btn-outline { background: transparent; border-color: var(--brown); color: var(--brown); }
+.btn-outline:hover { background: var(--brown); color: var(--white); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 30px; padding: 110px 6% 60px;
+  background: linear-gradient(135deg, var(--cream), #ffe3b8);
+}
+.hero-text { max-width: 560px; }
+.eyebrow { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: .85rem; }
+.hero h1 { font-size: 3rem; line-height: 1.15; color: var(--brown-dark); margin: 10px 0 16px; }
+.hero-buttons { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+.hero-art { font-size: 12rem; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+/* SECTIONS */
+.section { padding: 80px 6%; text-align: center; }
+.section.alt { background: var(--cream); }
+.section h2 { font-size: 2rem; color: var(--brown-dark); }
+.section-sub { color: #7a6556; margin: 6px 0 34px; }
+
+.cards { display: grid; gap: 22px; }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+
+.info-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 30px 22px; box-shadow: var(--shadow);
+}
+.info-card .icon { font-size: 2.6rem; }
+.info-card h3 { margin: 10px 0 6px; color: var(--brown); }
+
+/* FILTER */
+.filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+.filter {
+  padding: 8px 20px; border-radius: 999px; border: 2px solid var(--brown);
+  background: transparent; color: var(--brown); font-weight: 600; cursor: pointer;
+  transition: all .2s;
+}
+.filter:hover, .filter.active { background: var(--brown); color: var(--white); }
+
+/* PRODUCT */
+.product {
+  background: var(--white); border-radius: var(--radius);
+  padding: 22px 18px; box-shadow: var(--shadow); text-align: left;
+  transition: transform .25s;
+}
+.product:hover { transform: translateY(-6px); }
+.product.hide { display: none; }
+.product-img {
+  font-size: 4rem; text-align: center; background: var(--cream);
+  border-radius: 12px; padding: 14px; margin-bottom: 12px;
+}
+.product h3 { color: var(--brown); }
+.product p { font-size: .9rem; color: #7a6556; margin: 4px 0 14px; }
+.product-foot { display: flex; justify-content: space-between; align-items: center; }
+.btn-add {
+  background: var(--brown); color: var(--white); border: none;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600;
+}
+.btn-add:hover { background: var(--gold); color: var(--brown-dark); }
+
+/* CART */
+.cart-box {
+  max-width: 640px; margin: 0 auto; background: var(--cream);
+  border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); text-align: left;
+}
+.empty { text-align: center; color: #7a6556; }
+#cartList li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px dashed #d9c3a5; gap: 10px;
+}
+.qty { display: flex; align-items: center; gap: 8px; }
+.qty button {
+  width: 28px; height: 28px; border-radius: 50%; border: none;
+  background: var(--brown); color: var(--white); cursor: pointer; font-weight: 700;
+}
+.cart-total { text-align: right; font-size: 1.2rem; margin: 16px 0; }
+.cart-actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+
+/* SLIDER */
+.slider { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 30px; }
+.slide-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: none;
+  background: var(--brown); color: var(--white); font-size: 1.5rem; cursor: pointer;
+}
+.slide-btn:hover { background: var(--gold); color: var(--brown-dark); }
+blockquote {
+  max-width: 560px; background: var(--white); padding: 28px;
+  border-radius: var(--radius); box-shadow: var(--shadow); min-height: 150px;
+}
+.avatar {
+  width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%;
+  background: var(--cream); border: 3px solid var(--gold);
+  display: flex; align-items: center; justify-content: center; font-size: 2rem;
+}
+blockquote p { font-style: italic; margin-bottom: 12px; }
+blockquote cite { font-weight: 700; color: var(--brown); }
+
+/* CONTACT */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px;
+  max-width: 900px; margin: 34px auto 0; text-align: left;
+}
+.contact-info p { margin-bottom: 14px; font-size: 1.05rem; }
+form label { display: block; font-weight: 600; margin-top: 12px; }
+form input, form textarea {
+  width: 100%; padding: 11px 14px; border: 2px solid #e2d2bb;
+  border-radius: 10px; font: inherit; margin-top: 4px;
+}
+form input:focus, form textarea:focus { outline: none; border-color: var(--gold); }
+form .invalid { border-color: #c0392b; }
+.error { color: #c0392b; display: block; min-height: 18px; }
+form .btn { margin-top: 14px; }
+.success { color: #2e7d32; margin-top: 10px; font-weight: 600; }
+
+/* FOOTER & MISC */
+footer { background: var(--brown-dark); color: var(--cream); text-align: center; padding: 24px; }
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--brown-dark); color: var(--white); padding: 12px 24px;
+  border-radius: 999px; opacity: 0; transition: all .35s; z-index: 200;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.to-top {
+  position: fixed; right: 20px; bottom: 24px; width: 44px; height: 44px;
+  border-radius: 50%; border: none; background: var(--gold); color: var(--brown-dark);
+  font-size: 1.3rem; cursor: pointer; display: none; z-index: 150;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .cards.four { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 2.4rem; }
+  .hero-art { font-size: 8rem; }
+}
+@media (max-width: 720px) {
+  .menu-toggle { display: block; }
+  nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; background: var(--brown-dark);
+    padding: 0 6%; max-height: 0; overflow: hidden; transition: max-height .3s, padding .3s;
+  }
+  nav.open { max-height: 400px; padding: 14px 6% 20px; }
+  .hero { flex-direction: column-reverse; text-align: center; padding-top: 100px; }
+  .hero-buttons { justify-content: center; }
+  .cards.three, .cards.four, .contact-wrap { grid-template-columns: 1fr; }
+  .slider { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="#beranda" class="logo">🥐 Gandum <span>&amp; Co.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    <nav id="navLinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#menu">Menu</a>
+      <a href="#pesanan">Pesanan <span class="badge" id="cartBadge">0</span></a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="hero-text">
+        <p class="eyebrow">Dipanggang segar setiap pagi</p>
+        <h1>Hangatnya roti, manisnya hari.</h1>
+        <p>Gandum &amp; Co. by Foodyar Bakery menghadirkan roti, kue, dan pastry dengan bahan pilihan, dibuat dengan penuh cinta untuk keluarga Anda.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+          <a href="#kontak" class="btn btn-outline">Hubungi Kami</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">🍞</div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section" id="tentang">
+      <h2>Tentang Gandum &amp; Co.</h2>
+      <p class="section-sub">Berawal dari dapur kecil, kini menjadi tempat favorit pecinta roti.</p>
+      <div class="cards three">
+        <article class="info-card">
+          <div class="icon">🌾</div>
+          <h3>Bahan Berkualitas</h3>
+          <p>Tepung, mentega, dan cokelat pilihan tanpa pengawet berlebih.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">🔥</div>
+          <h3>Selalu Fresh</h3>
+          <p>Dipanggang setiap hari sehingga selalu hangat dan lembut.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">🎂</div>
+          <h3>Pesan Custom</h3>
+          <p>Kue ulang tahun dan hampers sesuai selera dan acara Anda.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section alt" id="menu">
+      <h2>Menu Kami</h2>
+      <p class="section-sub">Pilih kategori, lalu tambahkan favorit Anda ke pesanan.</p>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="semua">Semua</button>
+        <button class="filter" data-filter="roti">Roti</button>
+        <button class="filter" data-filter="kue">Kue</button>
+        <button class="filter" data-filter="pastry">Pastry</button>
+        <button class="filter" data-filter="minuman">Minuman</button>
+      </div>
+
+      <div class="cards four" id="menuGrid">
+        <article class="product" data-category="roti" data-name="Roti Cokelat" data-price="12000">
+          <div class="product-img">🍫</div>
+          <h3>Roti Cokelat</h3>
+          <p>Roti empuk isi cokelat leleh.</p>
+          <div class="product-foot"><strong>Rp 12.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+        <article class="product" data-category="roti" data-name="Roti Keju" data-price="13000">
+          <div class="product-img">🧀</div>
+          <h3>Roti Keju</h3>
+          <p>Taburan keju gurih di atas roti lembut.</p>
+          <div class="product-foot"><strong>Rp 13.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+        <article class="product" data-category="roti" data-name="Roti Tawar Gandum" data-price="25000">
+          <div class="product-img">🍞</div>
+          <h3>Roti Tawar Gandum</h3>
+          <p>Sehat, padat serat, cocok untuk sarapan.</p>
+          <div class="product-foot"><strong>Rp 25.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+        <article class="product" data-category="pastry" data-name="Croissant Butter" data-price="18000">
+          <div class="product-img">🥐</div>
+          <h3>Croissant Butter</h3>
+          <p>Berlapis, renyah di luar, lembut di dalam.</p>
+          <div class="product-foot"><strong>Rp 18.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+        <article class="product" data-category="kue" data-name="Cupcake Vanilla" data-price="15000">
+          <div class="product-img">🧁</div>
+          <h3>Cupcake Vanilla</h3>
+          <p>Cupcake manis dengan buttercream lembut.</p>
+          <div class="product-foot"><strong>Rp 15.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+        <article class="product" data-category="kue" data-name="Kue Cokelat Slice" data-price="22000">
+          <div class="product-img">🍰</div>
+          <h3>Kue Cokelat Slice</h3>
+          <p>Potongan kue cokelat pekat favorit pelanggan.</p>
+          <div class="product-foot"><strong>Rp 22.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+        <article class="product" data-category="pastry" data-name="Donat Gula" data-price="8000">
+          <div class="product-img">🍩</div>
+          <h3>Donat Gula</h3>
+          <p>Donat kentang empuk bertabur gula halus.</p>
+          <div class="product-foot"><strong>Rp 8.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+        <article class="product" data-category="minuman" data-name="Kopi Susu" data-price="20000">
+          <div class="product-img">☕</div>
+          <h3>Kopi Susu</h3>
+          <p>Teman sempurna untuk roti favorit Anda.</p>
+          <div class="product-foot"><strong>Rp 20.000</strong><button class="btn-add">+ Tambah</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PESANAN -->
+    <section class="section" id="pesanan">
+      <h2>Pesanan Anda</h2>
+      <p class="section-sub">Cek pesanan, lalu kirim lewat WhatsApp.</p>
+      <div class="cart-box">
+        <p class="empty" id="emptyCart">Belum ada pesanan. Yuk pilih menu dulu! 🥖</p>
+        <ul id="cartList"></ul>
+        <div class="cart-total">Total: <strong id="cartTotal">Rp 0</strong></div>
+        <div class="cart-actions">
+          <button class="btn btn-outline" id="clearCart">Kosongkan</button>
+          <button class="btn btn-primary" id="checkout">Pesan via WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="section alt" id="testimoni">
+      <h2>Kata Pelanggan</h2>
+      <div class="slider">
+        <button class="slide-btn" id="prevSlide" aria-label="Sebelumnya">‹</button>
+        <blockquote id="testiBox">
+          <div class="avatar" id="testiAvatar"></div>
+          <p id="testiText"></p>
+          <cite id="testiName"></cite>
+        </blockquote>
+        <button class="slide-btn" id="nextSlide" aria-label="Berikutnya">›</button>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section" id="kontak">
+      <h2>Hubungi Kami</h2>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <p>📍 Tangerang Selatan, Banten</p>
+          <p>📞 0812-3456-7890</p>
+          <p>✉️ halo@foodyarbakery.com</p>
+          <p>🕗 Setiap hari, 07.00 - 20.00</p>
+        </div>
+        <form id="contactForm" novalidate>
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" placeholder="Nama lengkap">
+          <small class="error" id="errNama"></small>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="nama@email.com">
+          <small class="error" id="errEmail"></small>
+
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" rows="4" placeholder="Tulis pesan Anda"></textarea>
+          <small class="error" id="errPesan"></small>
+
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <p class="success" id="formSuccess"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Gandum &amp; Co. by Foodyar Bakery. Dibuat sebagai proyek pembuatan website.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <button class="to-top" id="toTop" aria-label="Kembali ke atas">↑</button>
+
+  <script>
+// ===== Helper =====
+const rupiah = (n) => 'Rp ' + n.toLocaleString('id-ID');
+const $ = (id) => document.getElementById(id);
+
+function showToast(message) {
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+// ===== 1. Menu mobile & efek scroll =====
+$('menuToggle').addEventListener('click', () => $('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach((a) =>
+  a.addEventListener('click', () => $('navLinks').classList.remove('open'))
+);
+
+window.addEventListener('scroll', () => {
+  $('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  $('toTop').style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+$('toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ===== 2. Filter menu =====
+const filterButtons = document.querySelectorAll('.filter');
+const products = document.querySelectorAll('.product');
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    filterButtons.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const kategori = btn.dataset.filter;
+    products.forEach((p) => {
+      const cocok = kategori === 'semua' || p.dataset.category === kategori;
+      p.classList.toggle('hide', !cocok);
+    });
+  });
+});
+
+// ===== 3. Keranjang pesanan =====
+let cart = JSON.parse(localStorage.getItem('foodyarCart')) || [];
+
+function saveCart() {
+  localStorage.setItem('foodyarCart', JSON.stringify(cart));
+}
+
+function renderCart() {
+  const list = $('cartList');
+  list.innerHTML = '';
+  let total = 0;
+  let count = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    count += item.qty;
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span>${item.name}<br><small>${rupiah(item.price)}</small></span>
+      <span class="qty">
+        <button data-act="minus" data-i="${index}">-</button>
+        ${item.qty}
+        <button data-act="plus" data-i="${index}">+</button>
+      </span>
+      <strong>${rupiah(item.price * item.qty)}</strong>`;
+    list.appendChild(li);
+  });
+
+  $('cartTotal').textContent = rupiah(total);
+  $('cartBadge').textContent = count;
+  $('emptyCart').style.display = cart.length ? 'none' : 'block';
+  saveCart();
+}
+
+document.querySelectorAll('.btn-add').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.product');
+    const name = card.dataset.name;
+    const price = Number(card.dataset.price);
+    const found = cart.find((i) => i.name === name);
+    if (found) found.qty++;
+    else cart.push({ name, price, qty: 1 });
+    renderCart();
+    showToast(name + ' ditambahkan ✔');
+  });
+});
+
+$('cartList').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const i = Number(btn.dataset.i);
+  if (btn.dataset.act === 'plus') cart[i].qty++;
+  else {
+    cart[i].qty--;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+  }
+  renderCart();
+});
+
+$('clearCart').addEventListener('click', () => {
+  cart = [];
+  renderCart();
+  showToast('Pesanan dikosongkan');
+});
+
+$('checkout').addEventListener('click', () => {
+  if (cart.length === 0) {
+    showToast('Pesanan masih kosong!');
+    return;
+  }
+  let text = 'Halo Gandum & Co., saya ingin memesan:\n';
+  let total = 0;
+  cart.forEach((i) => {
+    text += `- ${i.name} x${i.qty} = ${rupiah(i.price * i.qty)}\n`;
+    total += i.price * i.qty;
+  });
+  text += `Total: ${rupiah(total)}`;
+  // Ganti nomor di bawah dengan nomor WhatsApp toko (format 62...)
+  window.open('https://wa.me/6281234567890?text=' + encodeURIComponent(text), '_blank');
+});
+
+// ===== 4. Slider testimoni =====
+const testimonials = [
+  { text: 'Croissant-nya renyah banget, buttery tapi tidak eneg. Langganan tiap weekend!', name: 'Rina, Pelanggan', avatar: '👩' },
+  { text: 'Kue ulang tahun custom-nya cantik dan rasanya enak. Semua tamu suka.', name: 'Budi, Pelanggan', avatar: '👨' },
+  { text: 'Roti cokelatnya selalu hangat dan lembut. Harga ramah di kantong mahasiswa.', name: 'Sari, Mahasiswa', avatar: '🧑‍🎓' },
+];
+let slideIndex = 0;
+
+function showSlide() {
+  $('testiText').textContent = '"' + testimonials[slideIndex].text + '"';
+  $('testiName').textContent = '- ' + testimonials[slideIndex].name;
+  $('testiAvatar').textContent = testimonials[slideIndex].avatar;
+}
+$('nextSlide').addEventListener('click', () => {
+  slideIndex = (slideIndex + 1) % testimonials.length;
+  showSlide();
+});
+$('prevSlide').addEventListener('click', () => {
+  slideIndex = (slideIndex - 1 + testimonials.length) % testimonials.length;
+  showSlide();
+});
+setInterval(() => $('nextSlide').click(), 6000);
+
+// ===== 5. Validasi form kontak =====
+$('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nama = $('nama');
+  const email = $('email');
+  const pesan = $('pesan');
+  let valid = true;
+
+  const setError = (field, errId, msg) => {
+    $(errId).textContent = msg;
+    field.classList.toggle('invalid', msg !== '');
+    if (msg) valid = false;
+  };
+
+  setError(nama, 'errNama', nama.value.trim().length < 3 ? 'Nama minimal 3 huruf' : '');
+  setError(email, 'errEmail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) ? '' : 'Format email tidak valid');
+  setError(pesan, 'errPesan', pesan.value.trim().length < 10 ? 'Pesan minimal 10 karakter' : '');
+
+  if (valid) {
+    $('formSuccess').textContent = `Terima kasih, ${nama.value.trim()}! Pesan Anda sudah terkirim.`;
+    e.target.reset();
+  } else {
+    $('formSuccess').textContent = '';
+  }
+});
+
+// ===== Inisialisasi =====
+$('year').textContent = new Date().getFullYear();
+showSlide();
+renderCart();
+
+</script>
+</body>
+</html>
